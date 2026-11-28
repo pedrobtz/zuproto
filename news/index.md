@@ -1,5 +1,13 @@
 # Changelog
 
+## zuproto (development version)
+
+- Fixes the `-Warray-bounds` warning GCC 16 gives on CRAN’s
+  r-devel-linux-x86_64-fedora-gcc flavor: the decode arena’s counting
+  allocator is no longer inlined, which GCC 16’s
+  `-fspeculatively-call-stored-functions` did into upb’s free calls. A
+  false positive with no effect at run time.
+
 ## zuproto 0.1.0
 
 - Initial CRAN submission.
