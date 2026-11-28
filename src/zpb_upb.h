@@ -293,7 +293,18 @@ typedef struct {
     int exceeded;
 } zpb_counting_alloc;
 
-static inline void *zpb_counting_func(upb_alloc *alloc, void *ptr,
+/* Never inlined. upb only calls this through a upb_alloc's function
+ * pointer, but GCC 16's -fspeculatively-call-stored-functions (on at -O2)
+ * sees that it is the one function this file stores in upb_alloc.func, and
+ * so speculatively calls it, inlined, from upb_gfree()'s call through
+ * upb_alloc_global. -Warray-bounds then finds ca->used outside that 8-byte
+ * object and CRAN's fedora-gcc flavor reports a significant warning. That
+ * path never runs: upb_alloc_global holds upb's own allocator. Not inlining
+ * it keeps the speculation (harmless) and drops the false positive. */
+#ifdef __GNUC__
+__attribute__((noinline))
+#endif
+static void *zpb_counting_func(upb_alloc *alloc, void *ptr,
                                       size_t oldsize, size_t size,
                                       size_t *actual_size)
 {
