@@ -1,6 +1,6 @@
 # Changelog
 
-## zuproto (development version)
+## zuproto 0.1.1
 
 - Fixes the `-Warray-bounds` warning GCC 16 gives on CRAN’s
   r-devel-linux-x86_64-fedora-gcc flavor: the decode arena’s counting
@@ -9,6 +9,8 @@
   false positive with no effect at run time.
 
 ## zuproto 0.1.0
+
+CRAN release: 2026-11-28
 
 - Initial CRAN submission.
 - Bundles the upb runtime and utf8_range from Protocol Buffers v36.2, so
