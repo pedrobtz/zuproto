@@ -1,4 +1,4 @@
-# zuproto (development version)
+# zuproto 0.1.1
 
 * Fixes the `-Warray-bounds` warning GCC 16 gives on CRAN's
   r-devel-linux-x86_64-fedora-gcc flavor: the decode arena's counting
