@@ -1,8 +1,11 @@
 # zuproto 0.1.1
 
-This patch release fixes the two significant `-Warray-bounds` warnings
-that GCC 16 reports when installing 0.1.0 on
-r-devel-linux-x86_64-debian-gcc and r-devel-linux-x86_64-fedora-gcc.
+This patch release fixes the problems in the CRAN team's email of
+2026-11-28 (Prof Brian Ripley), to be corrected before 2026-12-19: the
+two significant `-Warray-bounds` warnings that GCC 16 reports when
+installing 0.1.0 on r-devel-linux-x86_64-debian-gcc and
+r-devel-linux-x86_64-fedora-gcc, shown on
+<https://cran.r-project.org/web/checks/check_results_zuproto.html>.
 
 GCC 16's new `-fspeculatively-call-stored-functions` (on at `-O2`)
 inlined the package's counting allocator into upb's indirect free calls,
@@ -14,7 +17,7 @@ allocator is now marked `noinline`; behaviour is unchanged.
 0 errors | 0 warnings | 1 note
 
 * Days since last update: 2. This update follows 0.1.0 quickly because
-  it fixes the installation warnings above on CRAN's GCC 16 flavors.
+  it fixes the installation warnings above, as the CRAN team asked.
 
 ## Test environments
 
