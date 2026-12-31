@@ -3,9 +3,9 @@ on:
   # and the schedule checks main (r-actions README, "Pushes to main").
   schedule:
     - cron: "46 14 * * 0"
-  # `labeled` so that adding `full-ci` to a pull request reruns it in full.
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   # A manual run is always full: the docs-only gate cannot list its changed
   # files. That is how a release commit, which changes only DESCRIPTION and
   # Markdown, gets the full profile.
