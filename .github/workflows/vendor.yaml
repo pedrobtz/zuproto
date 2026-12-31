@@ -4,7 +4,12 @@ on:
   schedule:
     - cron: "16 15 * * 0"
   workflow_dispatch:
+  # On a pull request, only `full-ci` runs this, once; the next push does
+  # not (ci.md, Lean PRs). A push still starts the workflow, with every job
+  # skipped and no runner taken, so that it cancels a full run of the commit
+  # it replaces.
   pull_request:
+    types: [synchronize, labeled]
 
 name: vendor
 
@@ -21,13 +26,17 @@ jobs:
   # Skips documentation and metadata-only changes, CRAN-SUBMISSION
   # included, by the same rules as the r-actions workflows.
   changes:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
     with:
       name: vendor
 
   vendor:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.docs-only != 'true' }}
     uses: pedrobtz/r-actions/.github/workflows/vendor.yml@v1
     with:
       vendor-dir: src/vendor
